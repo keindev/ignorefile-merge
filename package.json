@@ -25,7 +25,17 @@
     "npm": ">= 11.0.0"
   },
   "scripts": {
-    "prepare:config": "shared-config-pkg"
+    "build": "run-s build:*",
+    "build:ts": "rimraf dist && tsc --extendedDiagnostics",
+    "generate": "npx changelog-guru generate --bump",
+    "lint": "run-s lint:*",
+    "lint:code": "rimraf coverage && eslint src --ext .ts",
+    "lint:spell": "cspell -c .vscode/cspell.json --no-summary \"**/*.{js,ts,tsx,md,yml,json}\"",
+    "prepare": "run-s prepare:*",
+    "prepare:config": "shared-config-pkg",
+    "prepare:husky": "husky",
+    "release": "run-s prepare lint test build generate",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@tagproject/shared-config-pkg": "^0.9.3",
