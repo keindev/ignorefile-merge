@@ -1,6 +1,6 @@
 {
   "name": "ignorefile-merge",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Merge .ignore files, including comments",
   "license": "MIT",
   "homepage": "https://github.com/keindev/ignorefile-merge#readme",
@@ -38,7 +38,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@tagproject/shared-config-pkg": "^0.9.3",
+    "@tagproject/shared-config-pkg": "^0.9.10",
     "vitest": "^5.1.2"
   }
 }
